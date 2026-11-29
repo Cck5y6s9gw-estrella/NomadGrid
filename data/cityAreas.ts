@@ -370,4 +370,9 @@ export const cityAreas: Record<string, { area: number }> = {
   "alejandria": { area: 2679 },
   "surabaya": { area: 351 },
   "durban": { area: 2556 },
+  "nuremberg": { area: 186 },
+  "sheffield": { area: 368 },
+  "winnipeg": { area: 465 },
+  "pamplona": { area: 24 },
+  "yeda": { area: 1765 },
 };
