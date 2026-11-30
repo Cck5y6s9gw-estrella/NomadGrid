@@ -10,7 +10,7 @@ Alemania no es el primer país que se le viene a la cabeza a un nómada digital:
 
 Coste de vida: 180 euros de diferencia
 
-Las quince ciudades rondan los 1.020 € al mes sin contar alquiler, con una mediana de 1.007 €. Las más baratas son Friburgo, con 931 €, Hannover, con 938 €, y Núremberg, con 958 €. Las más caras son Múnich, con 1.111 €, y Frankfurt y Heidelberg, con 1.076 € las dos. Entre Friburgo y Múnich hay 180 € al mes, casi un 19%, unos 2.160 € al año solo en gastos del día a día. Es una diferencia más pequeña que en otros países, porque Alemania tiene precios muy parejos entre ciudades. Son cifras sin alquiler, y el alquiler sí sube bastante más en Múnich, Fráncfort y Hamburgo que en el resto.
+Las quince ciudades rondan los 1.014 € al mes sin contar alquiler, con una mediana de 1.007 €. Las más baratas son Friburgo, con 931 €, Hannover, con 938 €, y Núremberg, con 958 €. Las más caras son Múnich, con 1.111 €, y Frankfurt y Heidelberg, con 1.076 € las dos. Entre Friburgo y Múnich hay 180 € al mes, casi un 19%, unos 2.160 € al año solo en gastos del día a día. Es una diferencia más pequeña que en otros países, porque Alemania tiene precios muy parejos entre ciudades. Son cifras sin alquiler, y el alquiler sí sube bastante más en Múnich, Fráncfort y Hamburgo que en el resto.
 
 Internet: todas iguales
 
@@ -22,11 +22,11 @@ Es el criterio que más separa a las ciudades. Las más seguras en la escala de 
 
 Calidad de vida: casi todas en lo alto
 
-Aquí Alemania destaca. Cinco ciudades llegan a 9,8, el máximo del catálogo: Múnich, Stuttgart, Dresde, Friburgo y Münster. Otras seis están en 9,7 (Fráncfort, Düsseldorf, Leipzig, Hannover, Heidelberg y Bremen, esta última con 9,6). Las que menos puntúan son Berlín, con 8,9, Núremberg, con 9,1, y Colonia, con 9,2. Las puntuaciones combinan Numbeo con el índice de desarrollo humano, y reflejan sanidad, contaminación, tráfico y poder adquisitivo local más que ambiente o vida social.
+Aquí Alemania destaca. Cinco ciudades llegan a 9,8, el máximo del catálogo: Múnich, Stuttgart, Dresde, Friburgo y Münster. Otras cinco están en 9,7 (Fráncfort, Düsseldorf, Leipzig, Hannover y Heidelberg), y Bremen en 9,6. Las que menos puntúan son Berlín, con 8,9, Núremberg, con 9,1, y Colonia, con 9,2. Las puntuaciones combinan Numbeo con el índice de desarrollo humano, y reflejan sanidad, contaminación, tráfico y poder adquisitivo local más que ambiente o vida social.
 
 Las ciudades, una a una
 
-Berlín es la más grande, internacional y barata de las capitales alemanas importantes (1.055 €), con la mayor escena de coworkings y de eventos, pero con la seguridad y la calidad de vida más bajas de las grandes. Múnich es la más cara (1.111 €), con una calidad de vida y una seguridad muy altas y los Alpes a una hora. Hamburgo (1.028 €) combina puerto, canales y buena calidad de vida (9,5), con seguridad intermedia. Frankfurt (1.076 €) es el centro financiero y el aeropuerto más conectado del país. Stuttgart (999 €) y Düsseldorf (1.020 €) tienen seguridad de 7,2 y calidad de vida casi máxima. Colonia (998 €) tiene mucho ambiente, pero seguridad de 6,3.
+Berlín es la más grande e internacional (1.055 €, más barata que Fráncfort o Múnich), con la mayor escena de coworkings y de eventos, pero con la seguridad y la calidad de vida más bajas de las grandes. Múnich es la más cara (1.111 €), con una calidad de vida y una seguridad muy altas y los Alpes a una hora. Hamburgo (1.028 €) combina puerto, canales y buena calidad de vida (9,5), con seguridad intermedia. Frankfurt (1.076 €) es el centro financiero y el aeropuerto más conectado del país. Stuttgart (999 €) y Düsseldorf (1.020 €) tienen seguridad de 7,2 y calidad de vida casi máxima. Colonia (998 €) tiene mucho ambiente, pero seguridad de 6,3.
 
 Las ciudades universitarias salen muy bien: Heidelberg (1.076 €, seguridad 8,1), Münster (1.015 €, 8,0, con mucho uso de la bici), Friburgo (931 €, la más barata, con la Selva Negra al lado) y Dresde (1.007 €, 8,0, la capital de Sajonia). Leipzig (990 €) tiene una escena cultural muy activa y es una de las opciones más baratas de las grandes. Hannover (938 €) y Núremberg (958 €), con su casco medieval, completan las más baratas. Bremen (1.004 €) es la que menos puntúa en seguridad.
 
@@ -44,7 +44,7 @@ Germany is not the first country that comes to mind for a digital nomad: it has 
 
 Cost of living: a €180 gap
 
-The fifteen cities run around €1,020 a month excluding rent, with a median of €1,007. The cheapest are Freiburg at €931, Hanover at €938, and Nuremberg at €958. The most expensive are Munich at €1,111, and Frankfurt and Heidelberg at €1,076 each. Between Freiburg and Munich there are €180 a month, almost 19%, about €2,160 a year just in day-to-day spending. It is a smaller gap than in other countries, because Germany has very even prices between cities. These are figures without rent, and rent does rise quite a lot more in Munich, Frankfurt, and Hamburg than elsewhere.
+The fifteen cities run around €1,014 a month excluding rent, with a median of €1,007. The cheapest are Freiburg at €931, Hanover at €938, and Nuremberg at €958. The most expensive are Munich at €1,111, and Frankfurt and Heidelberg at €1,076 each. Between Freiburg and Munich there are €180 a month, almost 19%, about €2,160 a year just in day-to-day spending. It is a smaller gap than in other countries, because Germany has very even prices between cities. These are figures without rent, and rent does rise quite a lot more in Munich, Frankfurt, and Hamburg than elsewhere.
 
 Internet: all the same
 
@@ -60,7 +60,7 @@ This is where Germany stands out. Five cities reach 9.8, the catalog maximum: Mu
 
 The cities, one by one
 
-Berlin is the biggest, most international, and cheapest of the major German capitals (€1,055), with the largest coworking and events scene, but with the lowest safety and quality of life among the big cities. Munich is the most expensive (€1,111), with very high quality of life and safety and the Alps an hour away. Hamburg (€1,028) combines port, canals, and good quality of life (9.5), with middling safety. Frankfurt (€1,076) is the financial centre and the country's best-connected airport. Stuttgart (€999) and Düsseldorf (€1,020) have safety of 7.2 and almost maximum quality of life. Cologne (€998) has plenty of atmosphere, but safety of 6.3.
+Berlin is the biggest and most international (€1,055, cheaper than Frankfurt or Munich), with the largest coworking and events scene, but with the lowest safety and quality of life among the big cities. Munich is the most expensive (€1,111), with very high quality of life and safety and the Alps an hour away. Hamburg (€1,028) combines port, canals, and good quality of life (9.5), with middling safety. Frankfurt (€1,076) is the financial centre and the country's best-connected airport. Stuttgart (€999) and Düsseldorf (€1,020) have safety of 7.2 and almost maximum quality of life. Cologne (€998) has plenty of atmosphere, but safety of 6.3.
 
 The university cities do very well: Heidelberg (€1,076, safety 8.1), Münster (€1,015, 8.0, with heavy bike use), Freiburg (€931, the cheapest, with the Black Forest next door), and Dresden (€1,007, 8.0, the capital of Saxony). Leipzig (€990) has a very active cultural scene and is one of the cheapest of the large cities. Hanover (€938) and Nuremberg (€958), with its medieval old town, complete the cheapest. Bremen (€1,004) is the lowest on safety.
 
