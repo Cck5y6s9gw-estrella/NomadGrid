@@ -10,20 +10,19 @@ import Breadcrumbs from "./Breadcrumbs";
 import SimilarCities from "./SimilarCities";
 import CityFaq from "./CityFaq";
 import { cities, type City } from "@/data/cities";
-import { visaDisclaimer, visaDisclaimerEn, type CityGuide } from "@/data/cityGuides";
-import { cityGuidesEn } from "@/data/cityGuidesEn";
+import { visaDisclaimer, visaDisclaimerEn } from "@/data/visaDisclaimer";
+import type { CityGuide } from "@/data/cityGuides";
 import { useLanguage } from "@/lib/i18n";
 import { t, formatMoney, tCountry, tContinent, tClimate, tCity } from "@/lib/dictionary";
 import { getCityInsights } from "@/lib/cityInsights";
 import { IconCoin, IconWifi, IconShield, IconSun, IconStar, IconUmbrella } from "./Icon";
 
-export default function CityDetailClient({ city, guide }: { city: City; guide: CityGuide }) {
+export default function CityDetailClient({ city, guide, guideEn }: { city: City; guide: CityGuide; guideEn?: CityGuide }) {
   const { lang } = useLanguage();
   const d = t(lang);
 
   const { strengths, considerations } = getCityInsights(city, cities, lang);
 
-  const guideEn = cityGuidesEn[city.slug];
   const hasEnGuide = Boolean(guideEn);
   const activeGuide = lang === "en" && guideEn ? guideEn : guide;
 

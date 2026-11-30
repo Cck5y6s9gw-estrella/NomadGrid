@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { cities } from "@/data/cities";
 import { cityGuides } from "@/data/cityGuides";
+import { cityGuidesEn } from "@/data/cityGuidesEn";
 import { notFound } from "next/navigation";
 import CityDetailClient from "@/components/CityDetailClient";
 import JsonLd from "@/components/JsonLd";
@@ -75,7 +76,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
   return (
     <>
       <JsonLd data={ld} />
-      <CityDetailClient city={city} guide={guide} />
+      <CityDetailClient city={city} guide={guide} guideEn={cityGuidesEn[city.slug]} />
     </>
   );
 }
