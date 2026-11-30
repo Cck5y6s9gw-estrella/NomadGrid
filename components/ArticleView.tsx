@@ -4,11 +4,12 @@ import { useState } from "react";
 import Link from "@/components/LocaleLink";
 import Navbar from "./Navbar";
 import { useLanguage } from "@/lib/i18n";
-import type { Article } from "../lib/articles";
+import { imgW } from "@/lib/img";
+import type { Article, RelatedArticle } from "../lib/articles";
 
 type Lang = "es" | "en";
 
-export default function ArticleView({ article }: { article: Article }) {
+export default function ArticleView({ article, related = [] }: { article: Article; related?: RelatedArticle[] }) {
   const { lang: ctxLang } = useLanguage();
   const [lang, setLang] = useState<Lang>(ctxLang);
 
@@ -72,6 +73,40 @@ export default function ArticleView({ article }: { article: Article }) {
             className="article-body"
             dangerouslySetInnerHTML={{ __html: article.bodyHtml[lang] }}
           />
+
+          {related.length > 0 && (
+            <section className="mt-14">
+              <h2 className="text-2xl font-extrabold tracking-tight mb-5">
+                {lang === "es" ? "Sigue leyendo" : "Keep reading"}
+              </h2>
+              <div className="grid gap-4">
+                {related.map((r) => (
+                  <Link
+                    key={r.slug}
+                    href={`/articulos/${r.slug}`}
+                    className="group flex gap-4 rounded-2xl border border-border p-3 hover:border-accent/60 transition-colors"
+                  >
+                    {r.cover && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={imgW(r.cover, 300)}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        className="w-24 h-24 sm:w-28 sm:h-24 rounded-xl object-cover shrink-0"
+                      />
+                    )}
+                    <div className="min-w-0">
+                      <p className="font-semibold leading-snug group-hover:text-accent transition-colors">
+                        {r.title[lang] || r.title.es}
+                      </p>
+                      <p className="text-sm text-muted mt-1 line-clamp-2">{r.dek[lang] || r.dek.es}</p>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
 
           <div className="mt-16 pt-6 border-t border-border">
             <Link

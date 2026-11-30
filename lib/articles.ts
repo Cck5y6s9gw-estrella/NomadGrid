@@ -62,3 +62,33 @@ export function getArticleBySlug(slug: string): Article | null {
   if (!fs.existsSync(fullPath)) return null;
   return readArticleFile(`${slug}.md`);
 }
+
+export type RelatedArticle = { slug: string; title: { es: string; en: string }; dek: { es: string; en: string }; cover: string };
+
+function citySlugsIn(a: Article): Set<string> {
+  return new Set([...a.bodyHtml.es.matchAll(/\/cities\/([a-z0-9-]+)"/g)].map((m) => m[1]));
+}
+
+/** Artículos que comparten más ciudades con este (desempate: más recientes). */
+export function getRelatedArticles(slug: string, n = 3): RelatedArticle[] {
+  const all = getAllArticles();
+  const me = all.find((a) => a.slug === slug);
+  if (!me) return [];
+  const mine = citySlugsIn(me);
+  return all
+    .filter((a) => a.slug !== slug)
+    .map((a, i) => {
+      let shared = 0;
+      for (const c of citySlugsIn(a)) if (mine.has(c)) shared++;
+      return { a, shared, i };
+    })
+    .sort((x, y) => y.shared - x.shared || x.i - y.i)
+    .slice(0, n)
+    .map(({ a }) => ({ slug: a.slug, title: a.title, dek: a.dek, cover: a.cover }));
+}
+
+export function getRecentArticles(n = 3): RelatedArticle[] {
+  return getAllArticles()
+    .slice(0, n)
+    .map((a) => ({ slug: a.slug, title: a.title, dek: a.dek, cover: a.cover }));
+}

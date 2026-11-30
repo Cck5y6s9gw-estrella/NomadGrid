@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getArticleBySlug, getAllArticles } from "../../../../lib/articles";
+import { getArticleBySlug, getAllArticles, getRelatedArticles } from "../../../../lib/articles";
 import ArticleView from "../../../../components/ArticleView";
 import JsonLd from "../../../../components/JsonLd";
 import { breadcrumbLd, absUrl, alts } from "../../../../lib/seo";
@@ -51,7 +51,7 @@ export default async function ArticleEn({ params }: { params: Promise<{ slug: st
   return (
     <>
       <JsonLd data={ld} />
-      <ArticleView article={article} />
+      <ArticleView article={article} related={getRelatedArticles(article.slug, 3)} />
     </>
   );
 }

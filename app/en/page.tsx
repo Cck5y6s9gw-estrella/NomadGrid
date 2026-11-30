@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import HomeClient from "@/components/HomeClient";
+import { getRecentArticles } from "@/lib/articles";
 import { alts } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -10,5 +11,5 @@ export const metadata: Metadata = {
 };
 
 export default function HomeEn() {
-  return <HomeClient />;
+  return <HomeClient articles={getRecentArticles(3)} />;
 }

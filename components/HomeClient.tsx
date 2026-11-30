@@ -9,8 +9,9 @@ import { useLanguage } from "@/lib/i18n";
 import { t, formatMoney, tCity } from "@/lib/dictionary";
 import { IconHeart } from "@/components/Icon";
 import CityCard from "@/components/CityCard";
+import type { RelatedArticle } from "@/lib/articles";
 
-export default function HomeClient() {
+export default function HomeClient({ articles = [] }: { articles?: RelatedArticle[] }) {
   const { lang } = useLanguage();
   const { isSignedIn } = useUser();
   const d = t(lang);
@@ -21,6 +22,7 @@ export default function HomeClient() {
   const collage = ["breslavia", "hyderabad", "lille"]
     .map(bySlug)
     .filter((c): c is (typeof cities)[number] => Boolean(c));
+  const newest = cities.slice(-4).reverse();
   const collagePos: React.CSSProperties[] = [
     { width: "56%", height: "62%", left: 0, top: 0 },
     { width: "46%", height: "50%", right: 0, top: "12%" },
@@ -112,6 +114,23 @@ export default function HomeClient() {
         </div>
       </section>
 
+      {/* Recently added cities */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-16">
+        <div className="flex items-end justify-between flex-wrap gap-3 mb-7">
+          <h2 className="font-display text-[clamp(26px,3.2vw,38px)] leading-tight">
+            {lang === "es" ? "Recién añadidas" : "Recently added"}
+          </h2>
+          <Link href="/cities" className="text-[13.5px] text-muted hover:text-accent transition-colors">
+            {d.seeAll}
+          </Link>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {newest.map((city, i) => (
+            <CityCard key={city.slug} city={city} index={i} />
+          ))}
+        </div>
+      </section>
+
       {/* Tools */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-16">
         <h2 className="font-display text-[clamp(26px,3.2vw,38px)] leading-tight mb-7">
@@ -144,6 +163,37 @@ export default function HomeClient() {
           </Link>
         </div>
       </section>
+
+      {/* Latest articles */}
+      {articles.length > 0 && (
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-16">
+          <div className="flex items-end justify-between flex-wrap gap-3 mb-7">
+            <h2 className="font-display text-[clamp(26px,3.2vw,38px)] leading-tight">
+              {lang === "es" ? "Del blog" : "From the blog"}
+            </h2>
+            <Link href="/articulos" className="text-[13.5px] text-muted hover:text-accent transition-colors">
+              {lang === "es" ? "Ver todos →" : "See all →"}
+            </Link>
+          </div>
+          <div className="grid gap-4 md:grid-cols-3">
+            {articles.map((a) => (
+              <Link
+                key={a.slug}
+                href={`/articulos/${a.slug}`}
+                className="group flex flex-col rounded-3xl border border-line bg-card overflow-hidden hover:border-accent hover:-translate-y-0.5 transition-all"
+              >
+                {a.cover && (
+                  <img src={imgW(a.cover, 600)} alt="" loading="lazy" decoding="async" className="w-full h-40 object-cover" />
+                )}
+                <div className="p-5">
+                  <h3 className="font-semibold leading-snug mb-2 group-hover:text-accent transition-colors">{a.title[lang] || a.title.es}</h3>
+                  <p className="text-sm text-muted line-clamp-3">{a.dek[lang] || a.dek.es}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Favorites promo — solo tiene sentido para quien no tiene cuenta
           todavia; si ya ha iniciado sesion, se oculta. */}
