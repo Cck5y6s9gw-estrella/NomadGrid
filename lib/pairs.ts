@@ -1,4 +1,5 @@
 import { cities, type City } from "@/data/cities";
+import { vsArticles } from "@/lib/vsArticles";
 
 export function similarCities(city: City, n: number): City[] {
   return cities
@@ -27,7 +28,10 @@ let cache: Set<string> | null = null;
 export function allPairs(): Set<string> {
   if (cache) return cache;
   const set = new Set<string>();
-  for (const c of cities) for (const o of similarCities(c, 3)) set.add(pairSlug(c.slug, o.slug));
+  // Solo se enlazan e indexan los pares más útiles: el vecino más parecido de cada ciudad
+  // y los pares con artículo "X vs Y". El resto de pares sigue funcionando pero con noindex.
+  for (const c of cities) for (const o of similarCities(c, 1)) set.add(pairSlug(c.slug, o.slug));
+  for (const v of vsArticles) set.add(pairSlug(v.slugs[0], v.slugs[1]));
   cache = set;
   return set;
 }

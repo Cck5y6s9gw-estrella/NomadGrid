@@ -66,6 +66,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
 
   const staticPaths = ["/", "/cities", "/compare", "/rankings", "/match", "/calculadora", "/mapa", "/articulos", "/metodologia", ""];
+  // "" = /feedback, que no tiene versión en inglés
   const all = [
     ...withEn(staticRoutes, staticPaths),
     ...withEn(cityRoutes, cities.map((c) => `/cities/${c.slug}`)),
