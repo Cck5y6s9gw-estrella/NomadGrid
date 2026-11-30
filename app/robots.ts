@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/admin", "/api", "/sign-in", "/sign-up", "/favoritos"],
+      disallow: ["/admin", "/api"],
     },
     sitemap: "https://www.roavio.es/sitemap.xml",
   };
