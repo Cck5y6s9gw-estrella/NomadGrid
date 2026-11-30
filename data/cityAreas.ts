@@ -375,4 +375,9 @@ export const cityAreas: Record<string, { area: number }> = {
   "winnipeg": { area: 465 },
   "pamplona": { area: 24 },
   "yeda": { area: 1765 },
+  "port-louis": { area: 43 },
+  "teheran": { area: 730 },
+  "salzburgo": { area: 66 },
+  "bandung": { area: 168 },
+  "santander": { area: 36 },
 };
