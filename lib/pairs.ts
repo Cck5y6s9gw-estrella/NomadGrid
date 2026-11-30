@@ -37,8 +37,9 @@ export function hasPair(a: string, b: string): boolean {
 }
 
 export function parsePair(pair: string): [City, City] | null {
-  if (!allPairs().has(pair)) return null;
-  const [a, b] = pair.split("-vs-");
+  const parts = pair.split("-vs-");
+  if (parts.length !== 2) return null;
+  const [a, b] = parts;
   const ca = cities.find((c) => c.slug === a);
   const cb = cities.find((c) => c.slug === b);
   return ca && cb ? [ca, cb] : null;
