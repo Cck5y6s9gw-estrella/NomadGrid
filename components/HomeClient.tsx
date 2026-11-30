@@ -22,7 +22,7 @@ export default function HomeClient({ articles = [] }: { articles?: RelatedArticl
   const collage = ["breslavia", "hyderabad", "lille"]
     .map(bySlug)
     .filter((c): c is (typeof cities)[number] => Boolean(c));
-  const newest = cities.slice(-4).reverse();
+  const newest = cities.slice(-5).reverse();
   const collagePos: React.CSSProperties[] = [
     { width: "56%", height: "62%", left: 0, top: 0 },
     { width: "46%", height: "50%", right: 0, top: "12%" },
@@ -124,7 +124,7 @@ export default function HomeClient({ articles = [] }: { articles?: RelatedArticl
             {d.seeAll}
           </Link>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           {newest.map((city, i) => (
             <CityCard key={city.slug} city={city} index={i} />
           ))}
