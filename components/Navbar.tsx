@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Show, SignInButton, UserButton, useUser } from "@clerk/nextjs";
 import { useLanguage } from "@/lib/i18n";
 import { t } from "@/lib/dictionary";
+import { CURRENCIES, useCurrency } from "@/lib/currency";
 import ThemeToggle from "@/components/ThemeToggle";
 import { useTheme } from "@/components/ThemeProvider";
 
@@ -17,6 +18,7 @@ export default function Navbar() {
   const { theme } = useTheme();
   const d = t(lang);
   const { isSignedIn } = useUser();
+  const { cur, setCur } = useCurrency();
 
   const links = [
     { href: "/cities", label: d.navCities },
@@ -136,6 +138,20 @@ export default function Navbar() {
                     {link.label}
                   </Link>
                 ))}
+                <div className="mt-1 pt-2 border-t border-line px-4 py-1.5 flex items-center justify-between gap-2 text-sm text-foreground/80">
+                  <span>{lang === "en" ? "Currency" : "Moneda"}</span>
+                  <div className="flex items-center rounded-full bg-foreground/5 p-0.5 text-xs font-medium">
+                    {CURRENCIES.map((c) => (
+                      <button
+                        key={c}
+                        onClick={() => setCur(c)}
+                        className={`px-2 py-1 rounded-full transition-colors ${cur === c ? "bg-accent text-white" : "text-muted hover:text-foreground"}`}
+                      >
+                        {c}
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </div>
             )}
           </div>

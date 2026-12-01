@@ -7,11 +7,13 @@ import Navbar from "@/components/Navbar";
 import FavoriteButton from "@/components/FavoriteButton";
 import { cities } from "@/data/cities";
 import { useLanguage } from "@/lib/i18n";
-import { t, formatMoney, tCountry, tCity } from "@/lib/dictionary";
+import { useCurrency } from "@/lib/currency";
+import { t, tCountry, tCity } from "@/lib/dictionary";
 import { IconHeart } from "@/components/Icon";
 
 export default function FavoritesPage() {
   const { lang } = useLanguage();
+  const { fmt } = useCurrency();
   const d = t(lang);
   const { isSignedIn, isLoaded, user } = useUser();
 
@@ -85,7 +87,7 @@ export default function FavoritesPage() {
                       </div>
                       <div className="text-right">
                         <div className="text-sm font-medium text-foreground">
-                          {city.currency} {formatMoney(city.costPerMonth, lang)}
+                          {fmt(city.costPerMonth, lang)}
                         </div>
                         <div className="text-xs text-muted">{d.monthly}</div>
                       </div>

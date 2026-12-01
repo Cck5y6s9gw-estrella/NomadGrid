@@ -6,7 +6,8 @@ import { useUser } from "@clerk/nextjs";
 import Navbar from "@/components/Navbar";
 import { cities } from "@/data/cities";
 import { useLanguage } from "@/lib/i18n";
-import { t, formatMoney, tCity } from "@/lib/dictionary";
+import { useCurrency } from "@/lib/currency";
+import { t, tCity } from "@/lib/dictionary";
 import { IconHeart } from "@/components/Icon";
 import CityCard from "@/components/CityCard";
 import type { RelatedArticle } from "@/lib/articles";
@@ -19,6 +20,7 @@ export default function HomeClient({
   featuredSlugs?: string[];
 }) {
   const { lang } = useLanguage();
+  const { fmt } = useCurrency();
   const { isSignedIn } = useUser();
   const d = t(lang);
   const bySlug = (slug: string) => cities.find((c) => c.slug === slug);
@@ -45,7 +47,7 @@ export default function HomeClient({
     { label: d.statCities, value: String(cities.length) },
     { label: d.statContinents, value: String(continentCount) },
     { label: d.statIndicators, value: "7" },
-    { label: d.statCheapest, value: `${cheapest.costPerMonth} ${cheapest.currency === "EUR" ? "€" : cheapest.currency}${d.perMonth}` },
+    { label: d.statCheapest, value: `${fmt(cheapest.costPerMonth, lang)}${d.perMonth}` },
     { label: d.statFastestInternet, value: `${fastestInternet} Mbps` },
     { label: d.statSafest, value: `${safest.toFixed(1)}/10` },
   ];
@@ -87,7 +89,7 @@ export default function HomeClient({
               <img src={imgW(c.imageUrl, 600)} width={600} height={450} decoding="async" alt="" className="w-full h-full object-cover" />
               <div className="absolute left-2.5 bottom-2.5 flex items-center gap-2 bg-glass backdrop-blur-md border border-line rounded-full px-2.5 py-1 text-xs text-foreground">
                 <span>{tCity(c.name, lang)}</span>
-                <span className="font-mono text-accent">{formatMoney(c.costPerMonth, lang)} €</span>
+                <span className="font-mono text-accent">{fmt(c.costPerMonth, lang)}</span>
               </div>
             </div>
           ))}

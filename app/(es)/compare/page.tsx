@@ -10,7 +10,8 @@ import Navbar from "@/components/Navbar";
 import { useTheme } from "@/components/ThemeProvider";
 import { cities, City } from "@/data/cities";
 import { useLanguage, type Lang } from "@/lib/i18n";
-import { t, formatMoney, tCountry, tContinent, tClimate, tCity, tBestTime } from "@/lib/dictionary";
+import { useCurrency } from "@/lib/currency";
+import { t, tCountry, tContinent, tClimate, tCity, tBestTime } from "@/lib/dictionary";
 import { trackEvent } from "@/lib/gtag";
 import { IconScale, IconHeart } from "@/components/Icon";
 import { findVsArticle, vsArticles } from "@/lib/vsArticles";
@@ -31,10 +32,10 @@ function formatAreaKm(n: number, lang: Lang) {
   return v.toLocaleString(lang === "es" ? "es-ES" : "en-US");
 }
 
-function buildMetrics(lang: Lang) {
+function buildMetrics(lang: Lang, fmt: (eur: number, lang: Lang) => string) {
   const d = t(lang);
   return [
-    { key: "costPerMonth", label: d.metricCost, format: (c: City) => `${c.currency} ${formatMoney(c.costPerMonth, lang)}`, best: "min" },
+    { key: "costPerMonth", label: d.metricCost, format: (c: City) => fmt(c.costPerMonth, lang), best: "min" },
     { key: "internetSpeed", label: d.metricInternet, format: (c: City) => `${c.internetSpeed} Mbps`, best: "max" },
     { key: "safetyScore", label: d.metricSafety, format: (c: City) => `${c.safetyScore} / 10`, best: "max" },
     { key: "qualityOfLife", label: d.metricQuality, format: (c: City) => `${c.qualityOfLife} / 10`, best: "max" },
@@ -59,7 +60,8 @@ function ComparePageInner() {
   const { lang, prefix } = useLanguage();
   const { theme } = useTheme();
   const d = t(lang);
-  const metrics = buildMetrics(lang);
+  const { fmt } = useCurrency();
+  const metrics = buildMetrics(lang, fmt);
   const router = useRouter();
   const searchParams = useSearchParams();
   const { isSignedIn, user } = useUser();

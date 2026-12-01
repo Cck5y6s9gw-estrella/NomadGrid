@@ -6,7 +6,8 @@ import Link from "@/components/LocaleLink";
 import Navbar from "@/components/Navbar";
 import { cities, City } from "@/data/cities";
 import { useLanguage, type Lang } from "@/lib/i18n";
-import { t, formatMoney, tCountry, tContinent, tClimate, tCity } from "@/lib/dictionary";
+import { useCurrency } from "@/lib/currency";
+import { t, tCountry, tContinent, tClimate, tCity } from "@/lib/dictionary";
 import { trackEvent } from "@/lib/gtag";
 import {
   IconCoin,
@@ -171,6 +172,7 @@ function StepHeader({ Icon, title }: { Icon: IconType; title: string }) {
 
 export default function MatchPage() {
   const { lang } = useLanguage();
+  const { fmt } = useCurrency();
   const d = t(lang);
   const [started, setStarted] = useState(false);
   const [step, setStep] = useState(0);
@@ -418,7 +420,7 @@ export default function MatchPage() {
                       </div>
                       <div className="text-xs text-accent font-medium">{d.matchScore(pct)}</div>
                       <div className="text-xs text-muted mt-1">
-                        {city.currency} {formatMoney(city.costPerMonth, lang)}/mo · {city.internetSpeed} Mbps · {tClimate(city.climateType, lang)}
+                        {fmt(city.costPerMonth, lang)}/mo · {city.internetSpeed} Mbps · {tClimate(city.climateType, lang)}
                       </div>
                     </div>
                     <Link

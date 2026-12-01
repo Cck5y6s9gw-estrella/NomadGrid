@@ -4,10 +4,12 @@ import Link from "@/components/LocaleLink";
 import type { City } from "@/data/cities";
 import { similarCities, hasPair, pairSlug } from "@/lib/pairs";
 import { useLanguage } from "@/lib/i18n";
-import { tCity, tCountry, formatMoney } from "@/lib/dictionary";
+import { useCurrency } from "@/lib/currency";
+import { tCity, tCountry } from "@/lib/dictionary";
 
 export default function SimilarCities({ city }: { city: City }) {
   const { lang } = useLanguage();
+  const { fmt } = useCurrency();
   const list = similarCities(city, 6);
   const name = tCity(city.name, lang);
   return (
@@ -24,7 +26,7 @@ export default function SimilarCities({ city }: { city: City }) {
             >
               <span className="block text-foreground font-medium">{tCity(c.name, lang)}</span>
               <span className="block text-xs text-muted mt-0.5">
-                {tCountry(c.country, lang)} · {c.currency} {formatMoney(c.costPerMonth, lang)}
+                {tCountry(c.country, lang)} · {fmt(c.costPerMonth, lang)}
                 {lang === "en" ? "/mo" : "/mes"}
               </span>
             </Link>

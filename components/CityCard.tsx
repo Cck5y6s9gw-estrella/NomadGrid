@@ -6,7 +6,8 @@ import FavoriteButton from "@/components/FavoriteButton";
 import { City, cities } from "@/data/cities";
 import { toggleCompare, useCompareSelection, COMPARE_MAX } from "@/lib/compareStore";
 import { useLanguage } from "@/lib/i18n";
-import { formatMoney, tCity, tCountry, tContinent } from "@/lib/dictionary";
+import { useCurrency } from "@/lib/currency";
+import { tCity, tCountry, tContinent } from "@/lib/dictionary";
 
 const NEW_SLUGS = new Set(cities.slice(-10).map((c) => c.slug));
 
@@ -25,6 +26,7 @@ function Meter({ label, value }: { label: string; value: number }) {
 
 export default function CityCard({ city, index = 0 }: { city: City; index?: number }) {
   const { lang } = useLanguage();
+  const { fmt } = useCurrency();
   const es = lang === "es";
   const selected = useCompareSelection();
   const inCompare = selected.includes(city.slug);
@@ -80,7 +82,7 @@ export default function CityCard({ city, index = 0 }: { city: City; index?: numb
         </div>
         <div className="flex items-baseline gap-1.5">
           <b className="font-mono font-medium text-2xl tracking-tight text-foreground">
-            {formatMoney(city.costPerMonth, lang)} {city.currency === "EUR" ? "€" : city.currency}
+            {fmt(city.costPerMonth, lang)}
           </b>
           <span className="text-xs text-muted">{es ? "/ mes sin alquiler" : "/ month excl. rent"}</span>
         </div>

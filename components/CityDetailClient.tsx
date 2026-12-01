@@ -13,12 +13,14 @@ import { cities, type City } from "@/data/cities";
 import { visaDisclaimer, visaDisclaimerEn } from "@/data/visaDisclaimer";
 import type { CityGuide } from "@/data/cityGuides";
 import { useLanguage } from "@/lib/i18n";
-import { t, formatMoney, tCountry, tContinent, tClimate, tCity } from "@/lib/dictionary";
+import { t, tCountry, tContinent, tClimate, tCity } from "@/lib/dictionary";
+import { useCurrency } from "@/lib/currency";
 import { getCityInsights } from "@/lib/cityInsights";
 import { IconCoin, IconWifi, IconShield, IconSun, IconStar, IconUmbrella } from "./Icon";
 
 export default function CityDetailClient({ city, guide, guideEn }: { city: City; guide: CityGuide; guideEn?: CityGuide }) {
   const { lang } = useLanguage();
+  const { fmt } = useCurrency();
   const d = t(lang);
 
   const { strengths, considerations } = getCityInsights(city, cities, lang);
@@ -27,7 +29,7 @@ export default function CityDetailClient({ city, guide, guideEn }: { city: City;
   const activeGuide = lang === "en" && guideEn ? guideEn : guide;
 
   const stats = [
-    { label: d.statCostMonth, value: `${city.currency} ${formatMoney(city.costPerMonth, lang)}`, Icon: IconCoin },
+    { label: d.statCostMonth, value: fmt(city.costPerMonth, lang), Icon: IconCoin },
     { label: d.statInternetLabel, value: `${city.internetSpeed} Mbps`, Icon: IconWifi },
     { label: d.statSafetyLabel, value: `${city.safetyScore} / 10`, Icon: IconShield },
     { label: d.statClimateLabel, value: tClimate(city.climateType, lang), Icon: IconSun },
@@ -38,7 +40,7 @@ export default function CityDetailClient({ city, guide, guideEn }: { city: City;
   const sourceRows = [
     {
       label: d.metricCost,
-      value: `${city.currency} ${formatMoney(city.costPerMonth, lang)}${d.perMonth}`,
+      value: `${fmt(city.costPerMonth, lang)}${d.perMonth}`,
       method: d.costOfLivingMethod,
       url: city.sources.costOfLiving,
     },
@@ -101,7 +103,7 @@ export default function CityDetailClient({ city, guide, guideEn }: { city: City;
         <div className="bg-card border border-accent/20 rounded-2xl p-5 mb-6">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
             {[
-              { v: `${city.currency === "EUR" ? "€" : city.currency + " "}${formatMoney(city.costPerMonth, lang)}`, l: lang === "en" ? "per month, excl. rent" : "al mes, sin alquiler" },
+              { v: fmt(city.costPerMonth, lang), l: lang === "en" ? "per month, excl. rent" : "al mes, sin alquiler" },
               { v: `${city.safetyScore}/10`, l: d.statSafetyLabel },
               { v: `${city.internetSpeed} Mbps`, l: "Internet" },
               { v: `${city.qualityOfLife}/10`, l: d.statQualityLabel },
@@ -253,7 +255,7 @@ export default function CityDetailClient({ city, guide, guideEn }: { city: City;
               {[
                 { label: d.summaryContinent, value: tContinent(city.continent, lang) },
                 { label: d.summaryCurrency, value: city.currency },
-                { label: d.summaryCost, value: `${city.currency} ${formatMoney(city.costPerMonth, lang)}` },
+                { label: d.summaryCost, value: fmt(city.costPerMonth, lang) },
                 { label: d.summaryInternet, value: `${city.internetSpeed} Mbps` },
                 { label: d.summarySafety, value: `${city.safetyScore} / 10` },
                 { label: d.summaryQuality, value: `${city.qualityOfLife} / 10` },
