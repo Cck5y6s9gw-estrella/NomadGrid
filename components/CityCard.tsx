@@ -3,9 +3,12 @@
 import Link from "@/components/LocaleLink";
 import { imgW, imgSet } from "@/lib/img";
 import FavoriteButton from "@/components/FavoriteButton";
-import { City } from "@/data/cities";
+import { City, cities } from "@/data/cities";
+import { toggleCompare, useCompareSelection, COMPARE_MAX } from "@/lib/compareStore";
 import { useLanguage } from "@/lib/i18n";
 import { formatMoney, tCity, tCountry, tContinent } from "@/lib/dictionary";
+
+const NEW_SLUGS = new Set(cities.slice(-10).map((c) => c.slug));
 
 function Meter({ label, value }: { label: string; value: number }) {
   const pct = Math.max(0, Math.min(100, value * 10));
@@ -23,6 +26,10 @@ function Meter({ label, value }: { label: string; value: number }) {
 export default function CityCard({ city, index = 0 }: { city: City; index?: number }) {
   const { lang } = useLanguage();
   const es = lang === "es";
+  const selected = useCompareSelection();
+  const inCompare = selected.includes(city.slug);
+  const full = !inCompare && selected.length >= COMPARE_MAX;
+  const isNew = NEW_SLUGS.has(city.slug);
   return (
     <Link
       href={`/cities/${city.slug}`}
@@ -47,6 +54,24 @@ export default function CityCard({ city, index = 0 }: { city: City; index?: numb
           {city.hasBeach ? ` · ${es ? "Playa" : "Beach"}` : ""}
         </span>
         <FavoriteButton citySlug={city.slug} className="absolute top-2.5 right-2.5" />
+        {isNew && (
+          <span className="absolute bottom-3 left-3 text-[11px] font-semibold text-white bg-accent rounded-full px-2.5 py-1">
+            {es ? "Nuevo" : "New"}
+          </span>
+        )}
+        <button
+          type="button"
+          disabled={full}
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            toggleCompare(city.slug);
+          }}
+          aria-pressed={inCompare}
+          className={`absolute bottom-3 right-3 text-[11.5px] font-medium rounded-full px-3 py-1.5 border backdrop-blur-md transition-colors disabled:opacity-40 ${inCompare ? "bg-accent text-white border-accent" : "bg-black/45 text-white border-white/25 hover:border-accent"}`}
+        >
+          {inCompare ? (es ? "✓ En comparar" : "✓ Comparing") : es ? "+ Comparar" : "+ Compare"}
+        </button>
       </div>
       <div className="flex flex-col gap-3.5 px-[18px] pt-4 pb-[18px]">
         <div className="flex items-baseline justify-between gap-2.5">

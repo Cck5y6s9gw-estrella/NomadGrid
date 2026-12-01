@@ -6,6 +6,7 @@ import "@/app/globals.css";
 import { LanguageProvider } from "@/lib/i18n";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import JsonLd from "@/components/JsonLd";
+import CompareBar from "@/components/CompareBar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -98,7 +99,10 @@ export default function RootShell({
             ]}
           />
           <ThemeProvider>
-            <LanguageProvider>{children}</LanguageProvider>
+            <LanguageProvider>
+              {children}
+              <CompareBar />
+            </LanguageProvider>
           </ThemeProvider>
           <Analytics />
           <GoogleAnalytics gaId="G-L7XED99X63" />

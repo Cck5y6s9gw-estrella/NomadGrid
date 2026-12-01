@@ -19,6 +19,18 @@ export default function CitiesPage() {
   const [beachOnly, setBeachOnly] = useState(false);
   const [sortBy, setSortBy] = useState("name");
   const [maxBudget, setMaxBudget] = useState(5000);
+  const [minInternet, setMinInternet] = useState(0);
+  const [minSafety, setMinSafety] = useState(0);
+  const es = lang === "es";
+  const hasFilters = search !== "" || continent !== "Todos" || beachOnly || maxBudget < 5000 || minInternet > 0 || minSafety > 0;
+  const resetFilters = () => {
+    setSearch("");
+    setContinent("Todos");
+    setBeachOnly(false);
+    setMaxBudget(5000);
+    setMinInternet(0);
+    setMinSafety(0);
+  };
 
   const filtered = cities
     .filter((c) => {
@@ -30,7 +42,9 @@ export default function CitiesPage() {
       const matchContinent = continent === "Todos" || c.continent === continent;
       const matchBeach = !beachOnly || c.hasBeach;
       const matchBudget = c.costPerMonth <= maxBudget;
-      return matchSearch && matchContinent && matchBeach && matchBudget;
+      const matchInternet = c.internetSpeed >= minInternet;
+      const matchSafety = c.safetyScore >= minSafety;
+      return matchSearch && matchContinent && matchBeach && matchBudget && matchInternet && matchSafety;
     })
     .sort((a, b) => {
       if (sortBy === "cost") return a.costPerMonth - b.costPerMonth;
@@ -103,6 +117,40 @@ export default function CitiesPage() {
             />
             <span className="text-xs text-muted w-16">€{formatMoney(maxBudget, lang)}</span>
           </div>
+          <div className="flex items-center gap-2 ml-2">
+            <span className="text-xs text-muted">{es ? "Internet mín." : "Min. internet"}</span>
+            <select
+              value={minInternet}
+              onChange={(e) => setMinInternet(Number(e.target.value))}
+              className="bg-card border border-border rounded-full px-3 py-1 text-xs text-foreground focus:outline-none focus:border-accent"
+            >
+              <option value={0}>{es ? "Cualquiera" : "Any"}</option>
+              <option value={50}>50 Mbps</option>
+              <option value={100}>100 Mbps</option>
+              <option value={200}>200 Mbps</option>
+            </select>
+          </div>
+          <div className="flex items-center gap-2 ml-2">
+            <span className="text-xs text-muted">{es ? "Seguridad mín." : "Min. safety"}</span>
+            <select
+              value={minSafety}
+              onChange={(e) => setMinSafety(Number(e.target.value))}
+              className="bg-card border border-border rounded-full px-3 py-1 text-xs text-foreground focus:outline-none focus:border-accent"
+            >
+              <option value={0}>{es ? "Cualquiera" : "Any"}</option>
+              <option value={5}>5+</option>
+              <option value={6.5}>6,5+</option>
+              <option value={8}>8+</option>
+            </select>
+          </div>
+          {hasFilters && (
+            <button
+              onClick={resetFilters}
+              className="text-xs px-3 py-1.5 rounded-full border border-border text-muted hover:text-red-400 hover:border-red-400/50 transition-colors ml-2"
+            >
+              {es ? "↺ Limpiar filtros" : "↺ Clear filters"}
+            </button>
+          )}
         </div>
 
         {/* Grid */}
@@ -110,6 +158,11 @@ export default function CitiesPage() {
           <div className="text-center py-20 text-muted">
             <p className="text-lg">{d.noCitiesFound}</p>
             <p className="text-sm mt-2">{d.tryOtherFilters}</p>
+            {hasFilters && (
+              <button onClick={resetFilters} className="mt-4 text-sm px-4 py-2 rounded-full border border-border hover:border-accent hover:text-accent transition-colors">
+                {es ? "Limpiar filtros" : "Clear filters"}
+              </button>
+            )}
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">

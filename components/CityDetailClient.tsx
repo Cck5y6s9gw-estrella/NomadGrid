@@ -97,6 +97,45 @@ export default function CityDetailClient({ city, guide, guideEn }: { city: City;
             { es: tCity(city.name, "es"), en: tCity(city.name, "en") },
           ]}
         />
+        {/* Resumen rápido */}
+        <div className="bg-card border border-accent/20 rounded-2xl p-5 mb-6">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+            {[
+              { v: `${city.currency === "EUR" ? "€" : city.currency + " "}${formatMoney(city.costPerMonth, lang)}`, l: lang === "en" ? "per month, excl. rent" : "al mes, sin alquiler" },
+              { v: `${city.safetyScore}/10`, l: d.statSafetyLabel },
+              { v: `${city.internetSpeed} Mbps`, l: "Internet" },
+              { v: `${city.qualityOfLife}/10`, l: d.statQualityLabel },
+            ].map((x) => (
+              <div key={x.l}>
+                <div className="font-serif text-3xl text-accent">{x.v}</div>
+                <div className="text-xs text-muted mt-1">{x.l}</div>
+              </div>
+            ))}
+          </div>
+          {(strengths[0] || considerations[0]) && (
+            <p className="text-sm text-muted mt-4 pt-4 border-t border-white/10">
+              {strengths[0] && (
+                <span>
+                  <span className="text-emerald-400 font-medium">{lang === "en" ? "Great for: " : "Ideal para: "}</span>
+                  {strengths.slice(0, 2).map((x) => x.label.toLowerCase()).join(", ")}.{" "}
+                </span>
+              )}
+              {considerations[0] && (
+                <span>
+                  <span className="text-amber-400 font-medium">{lang === "en" ? "Less ideal: " : "No tan ideal: "}</span>
+                  {considerations.slice(0, 2).map((x) => x.label.toLowerCase()).join(", ")}.
+                </span>
+              )}
+            </p>
+          )}
+          <p className="text-xs text-muted/80 mt-3">
+            {lang === "en" ? "Figures are estimates from public sources (Numbeo, Ookla, UN). " : "Cifras estimadas a partir de fuentes públicas (Numbeo, Ookla, ONU). "}
+            <Link href="/metodologia" className="underline hover:text-accent">
+              {lang === "en" ? "How we calculate this" : "Cómo lo calculamos"}
+            </Link>
+          </p>
+        </div>
+
         {/* Stats grid */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-12">
           {stats.map((s, i) => (

@@ -15,6 +15,8 @@ import { trackEvent } from "@/lib/gtag";
 import { IconScale, IconHeart } from "@/components/Icon";
 import { findVsArticle, vsArticles } from "@/lib/vsArticles";
 import { cityAreas } from "@/data/cityAreas";
+import { writeCompare } from "@/lib/compareStore";
+import { useSavedComparisons } from "@/lib/savedComparisons";
 
 const CityMapsRow = dynamic(() => import("@/components/CityMapsRow"), { ssr: false });
 const CompareMap = dynamic(() => import("@/components/CompareMap"), { ssr: false });
@@ -68,6 +70,8 @@ function ComparePageInner() {
   const [budget, setBudget] = useState("");
   const [hydrated, setHydrated] = useState(false);
   const [sharing, setSharing] = useState(false);
+  const [justSaved, setJustSaved] = useState(false);
+  const saved = useSavedComparisons();
 
   // On mount: prefer the URL's ?cities= param, fall back to the last saved comparison.
   useEffect(() => {
@@ -76,9 +80,9 @@ function ComparePageInner() {
       setSelected(fromUrl);
     } else {
       try {
-        const saved = window.localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved) as string[];
+        const stored = window.localStorage.getItem(STORAGE_KEY);
+        if (stored) {
+          const parsed = JSON.parse(stored) as string[];
           setSelected(slugsFromParam(parsed.join(",")));
         }
       } catch {
@@ -94,11 +98,7 @@ function ComparePageInner() {
     if (!hydrated) return;
     const query = selected.length > 0 ? `?cities=${selected.join(",")}` : "";
     router.replace(`${prefix}/compare${query}`, { scroll: false });
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(selected));
-    } catch {
-      // ignore blocked storage (private mode, etc.)
-    }
+    writeCompare(selected);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selected, hydrated]);
 
@@ -127,6 +127,27 @@ function ComparePageInner() {
 
   const removeCity = (slug: string) => {
     setSelected(selected.filter((s) => s !== slug));
+  };
+
+  const resetComparison = () => {
+    setSelected([]);
+    setBudget("");
+    setSearch("");
+    trackEvent("comparison_reset", {});
+  };
+
+  const saveComparison = async () => {
+    if (selectedCities.length < 2) return;
+    const name = selectedCities.map((c) => tCity(c.name, lang)).join(" vs ");
+    await saved.save(name, selected);
+    setJustSaved(true);
+    setTimeout(() => setJustSaved(false), 2200);
+    trackEvent("comparison_saved", { cities: selected.join(",") });
+  };
+
+  const loadSaved = (slugs: string[]) => {
+    setSelected(slugsFromParam(slugs.join(",")));
+    trackEvent("comparison_loaded_saved", { cities: slugs.join(",") });
   };
 
   const loadFavorites = () => {
@@ -219,7 +240,47 @@ function ComparePageInner() {
                 {d.compareLoadFavorites}
               </button>
             )}
+            {selected.length >= 2 && (
+              <button
+                onClick={saveComparison}
+                className="flex items-center gap-1.5 text-xs font-medium text-muted hover:text-accent border border-border hover:border-accent/50 rounded-full px-3 py-2 transition-colors"
+              >
+                {justSaved ? (lang === "es" ? "✓ Guardada" : "✓ Saved") : lang === "es" ? "💾 Guardar comparación" : "💾 Save comparison"}
+              </button>
+            )}
+            {selected.length > 0 && (
+              <button
+                onClick={resetComparison}
+                className="flex items-center gap-1.5 text-xs font-medium text-muted hover:text-red-400 border border-border hover:border-red-400/50 rounded-full px-3 py-2 transition-colors"
+              >
+                {lang === "es" ? "↺ Reiniciar comparación" : "↺ Reset comparison"}
+              </button>
+            )}
           </div>
+
+          {saved.list.length > 0 && (
+            <div className="mb-4">
+              <div className="text-[11.5px] font-mono tracking-[0.12em] text-muted uppercase mb-2">
+                {lang === "es" ? "Comparaciones guardadas" : "Saved comparisons"}
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {saved.list.map((s) => (
+                  <div key={s.id} className="flex items-center gap-1 bg-card border border-line rounded-full pl-3.5 pr-1.5 py-1.5">
+                    <button onClick={() => loadSaved(s.slugs)} className="text-xs text-foreground hover:text-accent transition-colors">
+                      {s.name}
+                    </button>
+                    <button
+                      onClick={() => saved.remove(s.id)}
+                      aria-label={lang === "es" ? "Borrar comparación guardada" : "Delete saved comparison"}
+                      className="w-5 h-5 flex items-center justify-center rounded-full text-muted hover:text-red-400 text-sm leading-none"
+                    >
+                      ×
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {selected.length < MAX_CITIES && (
             <div className="bg-card border border-line focus-within:border-accent/60 rounded-[22px] p-1.5 transition-colors">
