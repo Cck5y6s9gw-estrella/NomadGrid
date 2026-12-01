@@ -380,4 +380,9 @@ export const cityAreas: Record<string, { area: number }> = {
   "salzburgo": { area: 66 },
   "bandung": { area: 168 },
   "santander": { area: 36 },
+  "port-moresby": { area: 240 },
+  "damasco": { area: 105 },
+  "san-petersburgo": { area: 1439 },
+  "hamilton-bermuda": { area: 3 },
+  "vientiane": { area: 3920 },
 };
