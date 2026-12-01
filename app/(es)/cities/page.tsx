@@ -9,7 +9,7 @@ import { useLanguage } from "@/lib/i18n";
 import { t, formatMoney, tCountry, tContinent, tCity } from "@/lib/dictionary";
 import { IconUmbrella } from "@/components/Icon";
 
-const continentValues = ["Todos", "Europa", "Asia", "América", "Norteamérica", "África", "Oceanía"];
+const continentValues = ["Todos", "Europa", "Asia", "América", "África", "Oceanía"];
 
 export default function CitiesPage() {
   const { lang } = useLanguage();

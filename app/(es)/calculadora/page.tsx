@@ -14,7 +14,7 @@ type Priority = "balanced" | "quality" | "safety" | "internet" | "beach";
 type Style = "tight" | "normal" | "comfy";
 
 const STYLE_FACTOR: Record<Style, number> = { tight: 0.85, normal: 1, comfy: 1.25 };
-const CONTINENTS = ["Europa", "Asia", "América", "Norteamérica", "África", "Oceanía"];
+const CONTINENTS = ["Europa", "Asia", "América", "África", "Oceanía"];
 
 interface Result {
   city: City;

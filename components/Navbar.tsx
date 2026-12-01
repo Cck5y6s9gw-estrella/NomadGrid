@@ -56,11 +56,11 @@ export default function Navbar() {
         </Link>
 
         <div className="hidden min-[1360px]:flex items-center gap-0.5 text-[13.5px] text-foreground/80">
-          {links.slice(0, 7).map((link) => (
+          {links.filter((l) => ["/cities","/match","/compare","/rankings"].includes(l.href)).map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className={`px-3 py-1.5 rounded-full transition-colors ${
+              className={`px-3 py-1.5 rounded-full transition-colors whitespace-nowrap ${
                 pathname === link.href || pathname.startsWith(link.href + "/")
                   ? "bg-foreground/10 text-foreground"
                   : "hover:bg-foreground/10 hover:text-foreground"
@@ -72,26 +72,13 @@ export default function Navbar() {
         </div>
 
         <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
-          <div className="flex items-center border border-line rounded-full p-0.5 text-xs font-medium shrink-0">
-            <button
-              onClick={() => setLang("es")}
-              className={`px-2 sm:px-2.5 py-1 rounded-full transition-colors ${
-                lang === "es" ? "bg-accent text-white" : "text-muted hover:text-foreground"
-              }`}
-            >
-              ES
-            </button>
-            <button
-              onClick={() => setLang("en")}
-              className={`px-2 sm:px-2.5 py-1 rounded-full transition-colors ${
-                lang === "en" ? "bg-accent text-white" : "text-muted hover:text-foreground"
-              }`}
-            >
-              EN
-            </button>
-          </div>
-
-          <ThemeToggle />
+          <button
+            onClick={() => setLang(lang === "es" ? "en" : "es")}
+            aria-label={lang === "es" ? "Switch to English" : "Cambiar a español"}
+            className="text-xs font-semibold tracking-wide text-foreground/70 hover:text-accent transition-colors px-1.5 py-1 shrink-0"
+          >
+            {lang === "es" ? "EN" : "ES"}
+          </button>
 
           <Show
             when="signed-in"
@@ -111,7 +98,7 @@ export default function Navbar() {
             <button
               onClick={() => setOpen((o) => !o)}
               aria-label={d.navOpenMenu}
-              className="flex items-center gap-2 text-sm text-foreground border border-line rounded-full px-2.5 sm:px-3.5 py-1.5 hover:border-accent/60 transition-colors whitespace-nowrap"
+              className="flex items-center gap-2 text-sm text-foreground bg-accent/10 hover:bg-accent/20 rounded-full px-2.5 sm:px-3.5 py-1.5 transition-colors whitespace-nowrap"
             >
               <span className="flex flex-col gap-[3px] w-4 shrink-0">
                 <span className="h-[2px] w-full bg-foreground rounded-full" />
@@ -136,6 +123,10 @@ export default function Navbar() {
                     {link.label}
                   </Link>
                 ))}
+                <div className="mt-1 pt-2 border-t border-line px-4 py-1.5 flex items-center justify-between text-sm text-foreground/80">
+                  <span>{lang === "en" ? "Theme" : "Tema"}</span>
+                  <ThemeToggle />
+                </div>
               </div>
             )}
           </div>

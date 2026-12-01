@@ -43,7 +43,7 @@ interface Answers {
   nightlife: Nightlife;
 }
 
-const CONTINENTS = ["Europa", "Asia", "América", "Norteamérica", "África", "Oceanía"];
+const CONTINENTS = ["Europa", "Asia", "América", "África", "Oceanía"];
 
 const TOTAL_STEPS = 7;
 
