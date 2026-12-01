@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import HomeClient from "@/components/HomeClient";
 import { getRecentArticles } from "@/lib/articles";
+import { getFeaturedSlugs } from "@/lib/featured";
+
+export const revalidate = 3600;
 import { alts } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -11,5 +14,5 @@ export const metadata: Metadata = {
 };
 
 export default function HomeEn() {
-  return <HomeClient articles={getRecentArticles(3)} />;
+  return <HomeClient articles={getRecentArticles(3)} featuredSlugs={getFeaturedSlugs(4)} />;
 }

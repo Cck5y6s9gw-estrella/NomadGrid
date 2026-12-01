@@ -11,15 +11,22 @@ import { IconHeart } from "@/components/Icon";
 import CityCard from "@/components/CityCard";
 import type { RelatedArticle } from "@/lib/articles";
 
-export default function HomeClient({ articles = [] }: { articles?: RelatedArticle[] }) {
+export default function HomeClient({
+  articles = [],
+  featuredSlugs = ["breslavia", "tampa", "hyderabad", "lille"],
+}: {
+  articles?: RelatedArticle[];
+  featuredSlugs?: string[];
+}) {
   const { lang } = useLanguage();
   const { isSignedIn } = useUser();
   const d = t(lang);
   const bySlug = (slug: string) => cities.find((c) => c.slug === slug);
-  const featured = ["breslavia", "tampa", "hyderabad", "lille"]
+  const featured = featuredSlugs
     .map(bySlug)
     .filter((c): c is (typeof cities)[number] => Boolean(c));
-  const collage = ["breslavia", "hyderabad", "lille"]
+  const collage = featuredSlugs
+    .slice(0, 3)
     .map(bySlug)
     .filter((c): c is (typeof cities)[number] => Boolean(c));
   const newest = cities.slice(-5).reverse();
