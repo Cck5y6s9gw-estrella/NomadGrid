@@ -72,13 +72,26 @@ export default function Navbar() {
         </div>
 
         <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
-          <button
-            onClick={() => setLang(lang === "es" ? "en" : "es")}
-            aria-label={lang === "es" ? "Switch to English" : "Cambiar a español"}
-            className="text-xs font-semibold tracking-wide text-foreground/70 hover:text-accent transition-colors px-1.5 py-1 shrink-0"
-          >
-            {lang === "es" ? "EN" : "ES"}
-          </button>
+          <div className="flex items-center border border-line rounded-full p-0.5 text-xs font-medium shrink-0">
+            <button
+              onClick={() => setLang("es")}
+              className={`px-2 sm:px-2.5 py-1 rounded-full transition-colors ${
+                lang === "es" ? "bg-accent text-white" : "text-muted hover:text-foreground"
+              }`}
+            >
+              ES
+            </button>
+            <button
+              onClick={() => setLang("en")}
+              className={`px-2 sm:px-2.5 py-1 rounded-full transition-colors ${
+                lang === "en" ? "bg-accent text-white" : "text-muted hover:text-foreground"
+              }`}
+            >
+              EN
+            </button>
+          </div>
+
+          <ThemeToggle />
 
           <Show
             when="signed-in"
@@ -123,10 +136,6 @@ export default function Navbar() {
                     {link.label}
                   </Link>
                 ))}
-                <div className="mt-1 pt-2 border-t border-line px-4 py-1.5 flex items-center justify-between text-sm text-foreground/80">
-                  <span>{lang === "en" ? "Theme" : "Tema"}</span>
-                  <ThemeToggle />
-                </div>
               </div>
             )}
           </div>
