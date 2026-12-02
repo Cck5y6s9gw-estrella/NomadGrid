@@ -124,7 +124,7 @@ export default function Navbar() {
             </button>
 
             {open && (
-              <div className="absolute right-0 top-full mt-2 w-56 bg-card border border-border rounded-2xl shadow-lg overflow-hidden py-2">
+              <div className="absolute right-0 top-full mt-2 w-56 bg-[var(--card-solid)] border border-border rounded-2xl shadow-lg overflow-hidden py-2">
                 {links.map((link) => (
                   <Link
                     key={link.href}

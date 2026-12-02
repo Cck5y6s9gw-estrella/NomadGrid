@@ -367,7 +367,7 @@ export default function MapClient() {
 
       {/* Panel de búsqueda — lado derecho, solo para navegar el mapa */}
       <div className="absolute top-4 right-4 z-[1000] w-80 max-w-[calc(100%-2rem)]">
-        <div className="bg-card/95 backdrop-blur border border-border rounded-2xl p-3 shadow-xl shadow-black/30">
+        <div className="bg-[var(--card-solid)] backdrop-blur border border-border rounded-2xl p-3 shadow-xl shadow-black/30">
           <div className="relative">
             <IconSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-accent" />
             <input
@@ -431,7 +431,7 @@ export default function MapClient() {
 
       {/* Leyenda — abajo a la izquierda */}
       <div className="absolute bottom-4 left-4 z-[1000]">
-        <div className="bg-card/95 backdrop-blur border border-border rounded-2xl px-4 py-3 shadow-xl shadow-black/30 space-y-2 text-xs">
+        <div className="bg-[var(--card-solid)] backdrop-blur border border-border rounded-2xl px-4 py-3 shadow-xl shadow-black/30 space-y-2 text-xs">
           <div className="flex items-center gap-2 text-foreground font-medium">
             <span className="w-3 h-3 rounded-full inline-block bg-accent ring-2 ring-white/70" />
             {d.mapLegendCity}
@@ -465,7 +465,7 @@ export default function MapClient() {
       <div className="absolute bottom-4 right-4 z-[1000]">
         <Link
           href="/feedback?type=coworking"
-          className="flex items-center gap-2 bg-card/95 backdrop-blur border border-border hover:border-accent/60 rounded-full pl-3 pr-4 py-2.5 shadow-xl shadow-black/30 text-xs font-medium text-foreground hover:text-accent transition-colors"
+          className="flex items-center gap-2 bg-[var(--card-solid)] backdrop-blur border border-border hover:border-accent/60 rounded-full pl-3 pr-4 py-2.5 shadow-xl shadow-black/30 text-xs font-medium text-foreground hover:text-accent transition-colors"
         >
           <IconMessage className="w-4 h-4 text-accent" />
           {d.mapFeedbackCtaShort}

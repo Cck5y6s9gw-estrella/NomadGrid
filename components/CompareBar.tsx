@@ -24,7 +24,7 @@ export default function CompareBar() {
       className="fixed inset-x-0 bottom-0 z-40 px-3 sm:px-6 pointer-events-none"
       style={{ paddingBottom: "max(12px, env(safe-area-inset-bottom, 0px))" }}
     >
-      <div className="pointer-events-auto mx-auto max-w-3xl flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-card/95 backdrop-blur-md shadow-xl px-3 py-2.5">
+      <div className="pointer-events-auto mx-auto max-w-3xl flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-[var(--card-solid)] backdrop-blur-md shadow-xl px-3 py-2.5">
         <div className="flex flex-wrap items-center gap-1.5 min-w-0 flex-1">
           {picked.map((c) => (
             <span key={c.slug} className="inline-flex items-center gap-1 rounded-full border border-line bg-background/60 pl-3 pr-1 py-1 text-xs text-foreground">
