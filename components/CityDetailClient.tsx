@@ -3,6 +3,7 @@
 import Link from "@/components/LocaleLink";
 import { imgW, imgSet } from "@/lib/img";
 import Navbar from "./Navbar";
+import CityBackdrop from "./CityBackdrop";
 import FavoriteButton from "./FavoriteButton";
 import CityGuideSection from "./CityGuideSection";
 import CityEsimSection from "./CityEsimSection";
@@ -65,7 +66,8 @@ export default function CityDetailClient({ city, guide, guideEn }: { city: City;
   ];
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className="min-h-screen text-foreground">
+      <CityBackdrop image={city.imageUrl} />
       <Navbar />
 
       {/* Hero image */}

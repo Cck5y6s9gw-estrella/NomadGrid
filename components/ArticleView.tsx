@@ -16,7 +16,7 @@ export default function ArticleView({ article, related = [] }: { article: Articl
   return (
     <>
       <Navbar />
-      <main className="relative overflow-hidden min-h-screen bg-background text-foreground px-6 pt-28 pb-20">
+      <main className="relative overflow-hidden min-h-screen text-foreground px-6 pt-28 pb-20">
         <div className="relative mx-auto max-w-2xl animate-fade-up">
           <div className="flex items-center justify-between mb-8">
             <Link

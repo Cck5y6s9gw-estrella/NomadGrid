@@ -21,7 +21,7 @@ export default function FavoritesPage() {
   const favoriteCities = cities.filter((c) => favoriteSlugs.includes(c.slug));
 
   return (
-    <main className="min-h-screen bg-background text-foreground relative overflow-hidden">
+    <main className="min-h-screen text-foreground relative overflow-hidden">
       <Navbar />
 
       <div className="max-w-7xl mx-auto px-6 pt-28 pb-20">

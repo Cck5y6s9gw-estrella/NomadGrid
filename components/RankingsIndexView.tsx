@@ -28,7 +28,7 @@ export default function RankingsIndexView() {
   const isEs = lang === "es";
 
   return (
-    <main className="min-h-screen bg-background text-foreground relative overflow-hidden">
+    <main className="min-h-screen text-foreground relative overflow-hidden">
       <Navbar />
 
       <section className="pt-32 pb-4 px-6 text-center max-w-3xl mx-auto">

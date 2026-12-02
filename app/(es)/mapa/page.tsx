@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function MapaPage() {
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className="min-h-screen text-foreground">
       <Navbar />
       <div className="pt-14">
         <MapLoader />

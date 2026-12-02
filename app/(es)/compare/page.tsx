@@ -201,7 +201,7 @@ function ComparePageInner() {
   };
 
   return (
-    <main className="min-h-screen bg-background text-foreground relative overflow-hidden">
+    <main className="min-h-screen text-foreground relative overflow-hidden">
       <Navbar />
 
       <div className="max-w-6xl mx-auto px-6 pt-28 pb-20">

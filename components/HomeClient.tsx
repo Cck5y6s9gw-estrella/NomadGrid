@@ -53,7 +53,7 @@ export default function HomeClient({
   ];
 
   return (
-    <main className="min-h-screen bg-background text-foreground relative overflow-hidden">
+    <main className="min-h-screen text-foreground relative overflow-hidden">
       <Navbar />
 
       {/* Hero */}

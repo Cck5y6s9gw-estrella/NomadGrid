@@ -85,7 +85,7 @@ export default function MethodologyPage({ lang }: { lang: Lang }) {
   ];
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className="min-h-screen text-foreground">
       <JsonLd data={ld} />
       <Navbar />
       <div className="max-w-3xl mx-auto px-6 pt-24 pb-16">

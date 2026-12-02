@@ -17,7 +17,7 @@ export default async function PublicarPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-background text-foreground px-6 pt-28 pb-20">
+      <main className="min-h-screen text-foreground px-6 pt-28 pb-20">
         <div className="mx-auto max-w-3xl">
           <h1 className="text-5xl font-extrabold tracking-tight mb-2">Publicar artículo</h1>
           <p className="text-sm text-muted mb-10">

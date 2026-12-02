@@ -15,7 +15,7 @@ export default function ArticlesList({ articles }: { articles: Article[] }) {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-background text-foreground px-6 pt-28 pb-20 relative overflow-hidden">
+      <main className="min-h-screen text-foreground px-6 pt-28 pb-20 relative overflow-hidden">
         <div className="relative mx-auto max-w-5xl">
           <div className="flex items-start justify-between flex-wrap gap-4 mb-10">
             <div>

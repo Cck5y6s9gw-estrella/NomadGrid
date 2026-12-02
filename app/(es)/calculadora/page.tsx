@@ -260,7 +260,7 @@ export default function PresupuestoPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background relative overflow-hidden">
+    <div className="min-h-screen relative overflow-hidden">
       <Navbar />
       <main className="relative max-w-3xl mx-auto px-6 pt-28 pb-24">
         <div className="text-center mb-10">
