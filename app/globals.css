@@ -7,7 +7,8 @@
   --muted: #8b8f99;
   --border: rgba(255, 255, 255, 0.1);
   --accent: #ea580c;
-  --card: #121723;
+  --card: rgba(18, 23, 35, 0.5);
+  --card-solid: #121723;
   --glass: rgba(14, 20, 34, 0.68);
   --line: rgba(255, 255, 255, 0.1);
   --backdrop-tint: rgba(7, 10, 18, 0.66);
@@ -24,7 +25,8 @@
   --muted: #6b7280;
   --border: rgba(20, 24, 31, 0.11);
   --accent: #ea580c;
-  --card: #f3f4f6;
+  --card: rgba(255, 255, 255, 0.55);
+  --card-solid: #f3f4f6;
   --glass: rgba(246, 247, 249, 0.72);
   --line: rgba(20, 24, 31, 0.1);
   --backdrop-tint: rgba(226, 229, 234, 0.84);
@@ -248,4 +250,18 @@ body {
 @keyframes backdrop-in {
   from { opacity: 0; }
   to { opacity: 1; }
+}
+
+/* Tarjetas translucidas: dejan ver el fondo difuminado en vez de un bloque
+   solido. */
+.bg-card,
+[class*="bg-card/"] {
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  backdrop-filter: blur(18px) saturate(1.15);
+}
+
+/* La foto del hero se funde con el fondo difuminado en vez de cortarse. */
+.hero-fade {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 100%);
 }

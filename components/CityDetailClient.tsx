@@ -72,22 +72,24 @@ export default function CityDetailClient({ city, guide, guideEn }: { city: City;
 
       {/* Hero image */}
       <div className="relative h-80 pt-14">
-        <img
-          src={imgW(city.imageUrl, 1600, 75)}
-          srcSet={imgSet(city.imageUrl, [800, 1200, 1600])}
-          sizes="100vw"
-          width={1600}
-          height={320}
-          fetchPriority="high"
-          decoding="async"
-          alt={tCity(city.name, lang)}
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
+        <div className="absolute inset-0 hero-fade">
+          <img
+            src={imgW(city.imageUrl, 1600, 75)}
+            srcSet={imgSet(city.imageUrl, [800, 1200, 1600])}
+            sizes="100vw"
+            width={1600}
+            height={320}
+            fetchPriority="high"
+            decoding="async"
+            alt={tCity(city.name, lang)}
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
+        </div>
         <div className="absolute bottom-0 left-0 right-0 max-w-7xl mx-auto px-6 pb-8">
-          <p className="text-sm text-white/70 mb-1">{tCountry(city.country, lang)} · {tContinent(city.continent, lang)}</p>
+          <p className="text-sm text-foreground/70 mb-1">{tCountry(city.country, lang)} · {tContinent(city.continent, lang)}</p>
           <div className="flex items-center gap-3">
-            <h1 className="font-serif text-5xl text-white">{tCity(city.name, lang)}</h1>
+            <h1 className="font-serif text-5xl text-foreground drop-shadow-[0_2px_14px_rgba(0,0,0,0.35)]">{tCity(city.name, lang)}</h1>
             <FavoriteButton citySlug={city.slug} variant="hero" />
           </div>
         </div>

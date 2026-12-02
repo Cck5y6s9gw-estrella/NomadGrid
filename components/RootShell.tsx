@@ -37,7 +37,7 @@ export default function RootShell({
       appearance={{
         variables: {
           colorPrimary: "var(--accent)",
-          colorBackground: "var(--card)",
+          colorBackground: "var(--card-solid)",
           colorInput: "var(--background)",
           colorNeutral: "var(--foreground)",
           colorDanger: "#ef4444",
