@@ -385,4 +385,9 @@ export const cityAreas: Record<string, { area: number }> = {
   "san-petersburgo": { area: 1439 },
   "hamilton-bermuda": { area: 3 },
   "vientiane": { area: 3920 },
+  "tartu": { area: 39 },
+  "oviedo": { area: 187 },
+  "hamilton-ontario": { area: 1138 },
+  "sunshine-coast": { area: 2291 },
+  "barranquilla": { area: 154 },
 };
