@@ -157,10 +157,6 @@ function FeedbackForm() {
 
       <footer className="border-t border-border py-8 px-6 text-center text-xs text-muted">
         {d.footerText}
-        <span className="mx-2">·</span>
-        <Link href="/feedback" className="hover:text-accent transition-colors">
-          {d.footerFeedback}
-        </Link>
       </footer>
     </main>
   );

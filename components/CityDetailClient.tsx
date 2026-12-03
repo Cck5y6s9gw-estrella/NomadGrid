@@ -284,8 +284,6 @@ export default function CityDetailClient({ city, guide, guideEn }: { city: City;
 
       <footer className="border-t border-border py-8 px-6 text-center text-xs text-muted mt-12">
         {d.footerText}
-        <span className="mx-2">·</span>
-        <Link href="/feedback" className="hover:text-accent transition-colors">{d.footerFeedback}</Link>
       </footer>
     </main>
   );

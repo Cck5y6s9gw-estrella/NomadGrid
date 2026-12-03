@@ -24,12 +24,10 @@ export default function Navbar() {
     { href: "/cities", label: d.navCities },
     { href: "/match", label: d.navMatch },
     { href: "/calculadora", label: d.navBudget },
-    { href: "/mapa", label: d.navMap },
     { href: "/compare", label: d.navCompare },
     { href: "/rankings", label: d.navRankings },
     { href: "/articulos", label: d.navArticles },
     ...(isSignedIn ? [{ href: "/favoritos", label: d.navFavorites }] : []),
-    { href: "/feedback", label: d.navFeedback },
   ];
 
   useEffect(() => {
