@@ -390,4 +390,9 @@ export const cityAreas: Record<string, { area: number }> = {
   "hamilton-ontario": { area: 1138 },
   "sunshine-coast": { area: 2291 },
   "barranquilla": { area: 154 },
+  "galway": { area: 51 },
+  "kosice": { area: 244 },
+  "linz": { area: 96 },
+  "tucson": { area: 627 },
+  "la-paz": { area: 472 },
 };
