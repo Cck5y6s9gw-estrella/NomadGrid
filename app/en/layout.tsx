@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     title: "Roavio — Find your next digital nomad city",
     description: "Compare cost of living, internet, safety and quality of life in the best cities in the world to work remotely.",
     siteName: "Roavio",
-    images: [{ url: "/og-image.png?v=2", width: 1200, height: 630 }],
+    images: [{ url: "/og-image.png?v=3", width: 1200, height: 630 }],
     locale: "en_US",
     type: "website",
   },
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Roavio — Find your next digital nomad city",
     description: "Compare cost of living, internet, safety and quality of life in the best cities in the world to work remotely.",
-    images: ["/og-image.png?v=2"],
+    images: ["/og-image.png?v=3"],
   },
 };
 
