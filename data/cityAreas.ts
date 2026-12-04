@@ -395,4 +395,9 @@ export const cityAreas: Record<string, { area: number }> = {
   "linz": { area: 96 },
   "tucson": { area: 627 },
   "la-paz": { area: 472 },
+  "bari": { area: 117 },
+  "uppsala": { area: 49 },
+  "albuquerque": { area: 490 },
+  "lodz": { area: 293 },
+  "ostrava": { area: 214 },
 };
