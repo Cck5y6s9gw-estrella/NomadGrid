@@ -400,4 +400,9 @@ export const cityAreas: Record<string, { area: number }> = {
   "albuquerque": { area: 490 },
   "lodz": { area: 293 },
   "ostrava": { area: 214 },
+  "aguascalientes": { area: 1168 },
+  "vina-del-mar": { area: 122 },
+  "campinas": { area: 795 },
+  "kansas-city": { area: 826 },
+  "saskatoon": { area: 228 },
 };
