@@ -45,6 +45,7 @@ export const vsArticles: VsArticleEntry[] = [
   { slugs: ["sevilla", "malaga"], article: "sevilla-vs-malaga" },
   { slugs: ["tartu", "tallin"], article: "tartu-vs-tallin" },
   { slugs: ["uppsala", "estocolmo"], article: "uppsala-vs-estocolmo" },
+  { slugs: ["maguncia", "frankfurt"], article: "maguncia-vs-frankfurt" },
 ];
 
 export function findVsArticle(selectedSlugs: string[]): string | null {
