@@ -405,4 +405,9 @@ export const cityAreas: Record<string, { area: number }> = {
   "campinas": { area: 795 },
   "kansas-city": { area: 826 },
   "saskatoon": { area: 228 },
+  "bergamo": { area: 40 },
+  "parma": { area: 261 },
+  "grenoble": { area: 18 },
+  "maguncia": { area: 98 },
+  "milwaukee": { area: 251 },
 };
