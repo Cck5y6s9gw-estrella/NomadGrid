@@ -410,4 +410,9 @@ export const cityAreas: Record<string, { area: number }> = {
   "grenoble": { area: 18 },
   "maguncia": { area: 98 },
   "milwaukee": { area: 251 },
+  "ratisbona": { area: 81 },
+  "maastricht": { area: 60 },
+  "lovaina": { area: 57 },
+  "cincinnati": { area: 206 },
+  "kitchener": { area: 137 },
 };
