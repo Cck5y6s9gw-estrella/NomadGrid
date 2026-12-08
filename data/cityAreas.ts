@@ -415,4 +415,9 @@ export const cityAreas: Record<string, { area: number }> = {
   "lovaina": { area: 57 },
   "cincinnati": { area: 206 },
   "kitchener": { area: 137 },
+  "karlsruhe": { area: 173 },
+  "leiden": { area: 23 },
+  "gdynia": { area: 135 },
+  "omaha": { area: 381 },
+  "london-ontario": { area: 420 },
 };
