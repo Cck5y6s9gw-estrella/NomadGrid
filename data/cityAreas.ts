@@ -420,4 +420,9 @@ export const cityAreas: Record<string, { area: number }> = {
   "gdynia": { area: 135 },
   "omaha": { area: 381 },
   "london-ontario": { area: 420 },
+  "haarlem": { area: 32 },
+  "wiesbaden": { area: 204 },
+  "sacramento": { area: 259 },
+  "columbus": { area: 583 },
+  "mississauga": { area: 292 },
 };
