@@ -16,6 +16,16 @@ export default clerkMiddleware((auth, req) => {
     });
   }
 
+  // Almost all traffic from China is bots, so flag it to skip Google
+  // Analytics on the client (see GoogleAnalyticsGate).
+  const geoCountry = req.headers.get('x-vercel-ip-country') || '';
+  if (geoCountry === 'CN') {
+    response.cookies.set('roavio_ga_off', '1', {
+      path: '/',
+      maxAge: 60 * 60 * 24 * 30,
+    });
+  }
+
   return response;
 });
 

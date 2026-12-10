@@ -1,7 +1,7 @@
 import { Geist, Geist_Mono, Anton } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 import { Analytics } from "@vercel/analytics/next";
-import { GoogleAnalytics } from "@next/third-parties/google";
+import GoogleAnalyticsGate from "@/components/GoogleAnalyticsGate";
 import "@/app/globals.css";
 import { LanguageProvider } from "@/lib/i18n";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -107,7 +107,7 @@ export default function RootShell({
             </LanguageProvider>
           </ThemeProvider>
           <Analytics />
-          <GoogleAnalytics gaId="G-L7XED99X63" />
+          <GoogleAnalyticsGate gaId="G-L7XED99X63" />
         </body>
       </html>
     </ClerkProvider>
