@@ -72,13 +72,15 @@ export default function ChristmasEffects() {
     const tick = () => {
       t += 0.01;
       ctx.clearRect(0, 0, w, h);
+      const light = document.documentElement.getAttribute("data-theme") === "light";
+      const rgb = light ? "148,163,184" : "255,255,255";
       for (const f of flakes) {
         f.y += f.vy;
         f.x += f.vx + Math.sin(t + f.phase) * 0.3;
         if (f.y > h + 10 || f.x < -10 || f.x > w + 10) Object.assign(f, make(false));
         ctx.beginPath();
         ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255,255,255,${f.a})`;
+        ctx.fillStyle = `rgba(${rgb},${f.a})`;
         ctx.fill();
       }
       raf = requestAnimationFrame(tick);
