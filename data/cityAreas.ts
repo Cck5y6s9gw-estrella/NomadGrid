@@ -430,4 +430,10 @@ export const cityAreas: Record<string, { area: number }> = {
   "bucaramanga": { area: 165 },
   "charlotte": { area: 799 },
   "st-louis": { area: 171 },
+  "aberdeen": { area: 186 },
+  "lieja": { area: 69 },
+  "delft": { area: 24 },
+  "gatineau": { area: 343 },
+  "oklahoma-city": { area: 1608 },
+  "tulsa": { area: 520 },
 };
