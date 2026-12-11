@@ -433,7 +433,6 @@ export const cityAreas: Record<string, { area: number }> = {
   "aberdeen": { area: 186 },
   "lieja": { area: 69 },
   "delft": { area: 24 },
-  "gatineau": { area: 343 },
   "oklahoma-city": { area: 1608 },
   "tulsa": { area: 520 },
 };
