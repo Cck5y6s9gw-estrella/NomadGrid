@@ -8,6 +8,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import JsonLd from "@/components/JsonLd";
 import CompareBar from "@/components/CompareBar";
 import PageBackdrop from "@/components/PageBackdrop";
+import ChristmasEffects from "@/components/ChristmasEffects";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -104,6 +105,7 @@ export default function RootShell({
               <PageBackdrop />
               {children}
               <CompareBar />
+              <ChristmasEffects />
             </LanguageProvider>
           </ThemeProvider>
           <Analytics />
