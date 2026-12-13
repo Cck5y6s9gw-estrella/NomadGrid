@@ -440,4 +440,9 @@ export const cityAreas: Record<string, { area: number }> = {
   "gatineau": { area: 343 },
   "madison": { area: 269 },
   "ann-arbor": { area: 75 },
+  "espoo": { area: 312 },
+  "oulu": { area: 2972 },
+  "sibiu": { area: 121 },
+  "pecs": { area: 163 },
+  "asheville": { area: 118 },
 };
