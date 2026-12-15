@@ -445,4 +445,9 @@ export const cityAreas: Record<string, { area: number }> = {
   "sibiu": { area: 121 },
   "pecs": { area: 163 },
   "asheville": { area: 118 },
+  "darmstadt": { area: 122 },
+  "essen": { area: 210 },
+  "newcastle": { area: 114 },
+  "colorado-springs": { area: 504 },
+  "jacksonville": { area: 2265 },
 };
