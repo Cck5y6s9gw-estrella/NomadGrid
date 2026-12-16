@@ -450,4 +450,9 @@ export const cityAreas: Record<string, { area: number }> = {
   "newcastle": { area: 114 },
   "colorado-springs": { area: 504 },
   "jacksonville": { area: 2265 },
+  "linkoping": { area: 1431 },
+  "fort-worth": { area: 916 },
+  "anchorage": { area: 5079 },
+  "hamilton-nueva-zelanda": { area: 111 },
+  "padua": { area: 93 },
 };
