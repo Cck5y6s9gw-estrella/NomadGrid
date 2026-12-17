@@ -251,7 +251,7 @@ export const cities: City[] = [
     country: "Hungría",
     continent: "Europa",
     description: { es: "Budapest es la joya escondida de Europa para nómadas. Una de las ciudades más bellas del continente con un coste de vida notablemente inferior a Europa Occidental, excelente internet, rica vida cultural y una escena nómada en plena ebullición.", en: "Budapest is Europe's hidden gem for nomads. One of the continent's most beautiful cities, with a cost of living notably lower than Western Europe, excellent internet, a rich cultural life, and a booming nomad scene." },
-    imageUrl: "https://images.unsplash.com/photo-1541849546-216549ae216d?w=800&q=80",
+    imageUrl: "https://images.unsplash.com/photo-1616432902940-b7a1acbc60b3?w=800&q=80",
     costPerMonth: 792,
     currency: "EUR",
     internetSpeed: 237,

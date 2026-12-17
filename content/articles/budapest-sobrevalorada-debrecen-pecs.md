@@ -4,7 +4,7 @@ title_en: "Budapest Is Overrated: Debrecen and Pécs Offer More for Less"
 dek_es: "Budapest es uno de los destinos favoritos de los nómadas digitales en Europa central, pero con los datos del catálogo de Roavio es la más cara de las tres ciudades húngaras, la menos segura y la que peor puntúa en calidad de vida. Debrecen y Pécs, recién añadida, le ganan en casi todo lo que se puede medir. Budapest gana en escala, ocio y conexiones."
 dek_en: "Budapest is one of digital nomads' favourite destinations in Central Europe, but with the data from Roavio's catalog it is the most expensive of the three Hungarian cities, the least safe, and the lowest-scoring on quality of life. Debrecen and Pécs, just added, beat it on almost everything that can be measured. Budapest wins on scale, leisure, and connections."
 date: "2026-12-13"
-cover: "https://images.unsplash.com/photo-1541849546-216549ae216d?w=1600&q=80"
+cover: "https://images.unsplash.com/photo-1616432902940-b7a1acbc60b3?w=1600&q=80"
 ---
 Budapest lleva años en todas las listas de ciudades baratas y bonitas para teletrabajar: el Danubio, el Parlamento, los balnearios termales, los bares en ruinas y una comunidad internacional enorme. Pero si se ponen sobre la mesa los datos del catálogo de Roavio y de Numbeo, dos ciudades húngaras mucho menos conocidas le ganan en casi todo: Debrecen, la segunda ciudad del país, y Pécs, que acabamos de añadir a Roavio. Budapest gana en algunas cosas, y conviene decirlo al final. Un aviso antes de empezar: los precios de alquiler de Budapest en Numbeo están muy desactualizados, así que en este artículo no comparamos alquileres.
 
