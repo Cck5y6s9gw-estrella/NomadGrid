@@ -455,4 +455,9 @@ export const cityAreas: Record<string, { area: number }> = {
   "anchorage": { area: 5079 },
   "hamilton-nueva-zelanda": { area: 111 },
   "padua": { area: 93 },
+  "bialystok": { area: 102 },
+  "rzeszow": { area: 129 },
+  "gyor": { area: 175 },
+  "craiova": { area: 81 },
+  "oakland": { area: 202 },
 };
