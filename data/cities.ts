@@ -2510,7 +2510,7 @@ export const cities: City[] = [
     hasBeach: true,
     bestTimeToVisit: "Abril – Junio / Septiembre – Noviembre",
     pros: ["Centro global de negocios, networking y cultura sin comparación", "Playas accesibles en metro (Rockaway, Coney Island)", "Enorme oferta de coworkings en todos los barrios", "Conexiones aéreas directas a prácticamente cualquier destino del mundo"],
-    cons: ["La ciudad más cara del catálogo, con diferencia", "Estados Unidos no ofrece visado de nómada digital: exige visado de trabajo tradicional para estancias largas trabajando", "Seguridad percibida solo moderada y muy desigual según el barrio", "Inviernos fríos y veranos húmedos y calurosos"],
+    cons: ["Una de las ciudades más caras del catálogo", "Estados Unidos no ofrece visado de nómada digital: exige visado de trabajo tradicional para estancias largas trabajando", "Seguridad percibida solo moderada y muy desigual según el barrio", "Inviernos fríos y veranos húmedos y calurosos"],
     sources: {
       costOfLiving: "https://www.numbeo.com/cost-of-living/in/New-York",
       internet: internetSource,
