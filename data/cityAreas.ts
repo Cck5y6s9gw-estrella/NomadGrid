@@ -460,4 +460,9 @@ export const cityAreas: Record<string, { area: number }> = {
   "gyor": { area: 175 },
   "craiova": { area: 81 },
   "oakland": { area: 202 },
+  "osijek": { area: 171 },
+  "nis": { area: 597 },
+  "perugia": { area: 450 },
+  "ancona": { area: 124 },
+  "trento": { area: 158 },
 };
